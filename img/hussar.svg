@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 -105 390 335" role="img" aria-label="Charging winged hussar">
+  <g fill="#8f1d21" stroke="#8f1d21" stroke-linecap="round" stroke-linejoin="round">
+    <!-- tail -->
+    <path stroke="none" d="M118 128 C96 126 78 136 62 152 C74 146 86 144 96 146 C84 156 76 168 72 182 C88 166 104 156 120 150 Z"/>
+    <!-- horse body -->
+    <path stroke="none" d="M112 132 C116 116 140 108 170 110 C200 112 224 108 244 104 C258 100 266 92 274 82
+      C282 72 292 62 302 58 C310 55 318 56 323 60 C330 67 340 78 350 88 C354 93 352 98 346 98
+      C338 97 330 94 324 90 C316 98 306 106 296 118 C292 130 290 144 280 156 C268 168 248 170 226 168
+      C200 168 176 170 156 166 C136 162 116 154 112 132 Z"/>
+    <!-- ears -->
+    <path stroke="none" d="M306 60 L310 44 L316 58 Z"/>
+    <!-- mane -->
+    <path stroke="none" d="M296 62 C286 66 276 76 268 90 C278 84 284 82 292 82 C284 90 278 98 274 106 C286 96 296 90 304 84 Z"/>
+    <!-- front legs: reaching forward -->
+    <path fill="none" stroke-width="11" d="M286 146 L314 166"/><path fill="none" stroke-width="5.5" d="M314 166 L338 188"/><path stroke="none" d="M334 184 L350 184 L348 192 L338 192 Z"/>
+    <path fill="none" stroke-width="10" d="M272 154 L288 182"/><path fill="none" stroke-width="5" d="M288 182 L276 204"/><path stroke="none" d="M272 200 L286 206 L282 212 L270 208 Z"/>
+    <!-- hind legs: pushing off behind -->
+    <path stroke="none" d="M130 140 C150 146 160 160 150 172 L124 186 L116 176 L136 162 Z"/>
+    <path fill="none" stroke-width="5.5" d="M120 181 L86 196"/><path stroke="none" d="M90 190 L76 192 L74 200 L88 200 Z"/>
+    <path stroke="none" d="M156 150 C176 156 178 172 170 184 L160 194 L150 188 L158 176 Z"/>
+    <path fill="none" stroke-width="5" d="M156 190 L134 212"/><path stroke="none" d="M138 206 L124 210 L124 218 L138 216 Z"/>
+    <g transform="translate(198 118) scale(1.22) translate(-198 -118)">
+    <!-- rider: leg, torso leaning into the charge, head with szyszak helmet -->
+    <path stroke="none" d="M196 112 C206 118 216 130 220 146 L212 150 C206 138 198 128 188 122 Z"/>
+    <path stroke="none" d="M186 116 C188 100 194 86 204 74 C210 68 220 66 228 70 C232 80 230 92 224 104 C218 112 206 118 186 116 Z"/>
+    <circle stroke="none" cx="226" cy="58" r="10"/>
+    <path stroke="none" d="M216 54 C218 44 230 42 238 48 L244 52 L232 54 Z"/>
+    <path stroke="none" d="M214 56 C206 58 200 66 198 74 L206 72 Z"/>
+    <!-- cape (leopard skin) streaming back -->
+    <path stroke="none" d="M204 76 C188 78 170 86 156 100 C170 96 180 96 188 98 C178 104 170 112 166 120 C178 112 190 108 200 106 Z"/>
+    <!-- the wing: a frame rising from the back and arching forward over the head, long feathers along its back -->
+    <path fill="none" stroke-width="5" d="M196 108 C180 84 174 54 178 30 C182 8 194 -10 214 -18"/>
+    <g stroke="none">
+      <path transform="translate(192,100) rotate(195)" d="M0 0 C10 -4 26 -5 44 -1 C26 3 10 3 0 0 Z"/>
+      <path transform="translate(186,86) rotate(201)" d="M0 0 C10 -4 27 -5 46 -1 C27 3 10 3 0 0 Z"/>
+      <path transform="translate(181,72) rotate(208)" d="M0 0 C10 -4 28 -5 47 -1 C28 3 10 3 0 0 Z"/>
+      <path transform="translate(178,58) rotate(215)" d="M0 0 C10 -4 29 -5 49 -1 C29 3 10 3 0 0 Z"/>
+      <path transform="translate(177,44) rotate(222)" d="M0 0 C10 -4 30 -5 50 -1 C30 3 10 3 0 0 Z"/>
+      <path transform="translate(178,30) rotate(229)" d="M0 0 C10 -4 31 -5 52 -1 C31 3 10 3 0 0 Z"/>
+      <path transform="translate(181,17) rotate(236)" d="M0 0 C10 -4 32 -5 54 -1 C32 3 10 3 0 0 Z"/>
+      <path transform="translate(186,5) rotate(243)" d="M0 0 C10 -4 33 -5 55 -1 C33 3 10 3 0 0 Z"/>
+      <path transform="translate(193,-5) rotate(250)" d="M0 0 C10 -4 34 -5 57 -1 C34 3 10 3 0 0 Z"/>
+      <path transform="translate(201,-13) rotate(257)" d="M0 0 C10 -4 35 -5 58 -1 C35 3 10 3 0 0 Z"/>
+    </g>
+    <!-- arm and couched lance, pennant near the point -->
+    <path fill="none" stroke-width="7" d="M216 78 C222 90 230 96 238 98"/>
+    </g>
+    <path fill="none" stroke-width="3.5" d="M150 86 L404 124"/>
+    <path stroke="none" d="M404 124 L418 127 L403 128 Z"/>
+    <path stroke="none" d="M380 120 C366 112 350 116 334 110 L346 120 L330 124 C346 126 362 124 378 124 Z"/>
+  </g>
+</svg>

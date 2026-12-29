@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Soldiers · Lenar Genealogy</title>
+  <meta name="description" content="My toy soldier collection.">
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/header.css">
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../index.html"><img src="../img/favicon.svg" alt=""><span>Genealogy</span></a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav class="nav" id="nav">
+        <a href="../index.html" >Home</a>
+        <a href="../genealogy/" >Genealogy</a>
+        <a href="../soldiers/" aria-current="page">Soldiers</a>
+        <a href="../about.html" >About Me</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="pagehead"><div class="wrap">
+    <div class="eyebrow">Collection</div>
+    <h1>Soldiers</h1>
+    <p>My toy soldier collection, by era, army and maker. Click a photo to enlarge it.</p>
+  </div></section>
+  <main class="wrap">
+    <div class="toolbar">
+      <input id="q" type="search" placeholder="Search name, army, maker…" aria-label="Search the collection">
+      <select id="era" aria-label="Era"></select>
+      <select id="army" aria-label="Army"></select>
+      <select id="maker" aria-label="Maker"></select>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="grid" id="grid"></div>
+  </main>
+  <dialog class="lb" id="lb"><form method="dialog"><button style="all:unset;cursor:zoom-out;display:block"><img id="lbimg" alt=""><p id="lbcap"></p></button></form></dialog>
+
+  <footer class="foot">
+  </footer>
+  <script src="../js/site.js"></script>
+  <script src="collection.js"></script>
+  <script src="soldiers.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+/* Winged hussar skin for the family index (copied into genealogy/ by the genealogy publish job).
+   Loaded after the index's own style.css and ../css/header.css; only colours, type and a few accents change. */
+:root {
+  --bg: #f6f1e6; --bg2: #efe7d6; --panel: #fffdf8; --line: #ddd2bd; --ink: #231c17; --muted: #6c6157;
+  --accent: #8f1d21; --accent-soft: #f4e3dd; --row: #faf6ec; --warn: #8a5a00;
+  --gold: #9a7420; --gold-hi: #7d5d14; --crimson: #8f1d21; --crimson-hi: #8f1d21;
+  /* chart slots (light): steel blue, crimson, gold, validated for colour-blind separation */
+  --s1: #2f6fb0; --s2: #c8402f; --s3: #c99a2e;
+  color: var(--ink); background: var(--bg);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #15171a; --bg2: #1c1f23; --panel: #22262b; --line: #353a41; --ink: #f1ebe0; --muted: #a9a39a;
+    --accent: #c0373c; --accent-soft: #3a2224; --row: #1c1f23; --warn: #e0b45c;
+    --gold: #c9a24a; --gold-hi: #e3c271; --crimson: #8f1d21; --crimson-hi: #c0373c; }
+}
+:root { --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; }
+
+/* The site header spans the full window above the index (the index's body is a centred column). */
+body { padding-top: 0; }
+body > .top { margin: 0 calc(50% - 50vw) 34px; padding: 0; }
+body > .top .wrap { display: flex; }
+body > .top .nav a { line-height: 1; }
+body > .top a { text-decoration: none; }
+
+/* Title block */
+body > header:not(.top) { position: relative; padding-left: 84px; padding-bottom: 16px; min-height: 64px; }
+body > header:not(.top)::before { content: ""; position: absolute; left: 0; top: 0; width: 60px; height: 60px; background: url("../img/wing.svg") center / contain no-repeat; transform: rotate(-8deg); }
+body > header:not(.top) h1 { font-family: var(--serif); font-weight: 600; font-size: 30px; color: var(--ink); letter-spacing: .01em; }
+body > header:not(.top) h1::first-letter { color: var(--crimson-hi); }
+body > header:not(.top) .sub { margin-bottom: 0; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+
+/* Tabs: crimson banner for the open one, a gold rule under all of them */
+.tabs { border-bottom: 2px solid var(--crimson); box-shadow: 0 2px 0 var(--gold); }
+.tabs button { font-weight: 600; letter-spacing: .02em; }
+.tabs button:hover { color: var(--crimson-hi); }
+.tabs button[aria-selected="true"], .tabs button[aria-selected="true"]:hover { background: var(--crimson); color: #fff; box-shadow: inset 0 2px 0 var(--gold); }
+
+/* Panels and headings */
+#filters, /* Panels and headings */
+.ffilt, .searchbar input, .vblock, .vtile, .tablewrap, .fpanel { border-color: var(--line); }
+.vblock h3, .migside h3, .surngrid h3, .surnhead h2, dialog h2, dialog h3, .profbody h2, .profbody h3, .parish-block h4, tr.grouprow h3, .traitgrp h4 { font-family: var(--serif); }
+tr.grouprow h3 { color: var(--crimson-hi); }
+.vblock, .vtile { border-top: 2px solid color-mix(in srgb, var(--gold) 55%, transparent); }
+.vtv { font-family: var(--serif); color: var(--crimson-hi); }
+thead th { letter-spacing: .04em; }
+dialog { border-top: 3px solid var(--crimson); }
+/* open/active Filters button: white text on crimson in both modes */
+#filters .filtbtn[aria-expanded="true"], /* open/active Filters button: white text on crimson in both modes */
+.ffilt .filtbtn[aria-expanded="true"], #filters .filtbtn.advon , .ffilt .filtbtn.advon{ color: #fff; }
+@media (prefers-color-scheme: dark) { #filters .filtbtn[aria-expanded="true"], .ffilt .filtbtn[aria-expanded="true"], #filters .filtbtn.advon , .ffilt .filtbtn.advon{ color: #fff; } }
+body { padding-bottom: 0; }
+body > .foot { margin: 40px calc(50% - 50vw) 0; }
+body > .foot a { color: var(--gold-hi); }

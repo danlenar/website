@@ -1,0 +1,77 @@
+/* Shared by every page, including genealogy/ (the family index): colours, header, nav and the hussar lance. */
+:root {
+  --bg: #15171a; --bg2: #1c1f23; --panel: #22262b; --line: #353a41;
+  --ink: #f1ebe0; --muted: #a9a39a; --crimson: #8f1d21; --crimson-hi: #c0373c; --gold: #c9a24a; --gold-hi: #e3c271;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --r: 14px;
+}
+@media (prefers-color-scheme: light) {
+  :root { --bg: #f6f1e6; --bg2: #efe7d6; --panel: #fffdf8; --line: #ddd2bd; --ink: #231c17; --muted: #6c6157; --gold: #9a7420; --gold-hi: #7d5d14; --crimson-hi: #8f1d21; }
+}
+/* header */
+.top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 20px; height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-family: var(--serif); font-size: 21px; }
+.brand img { width: 34px; height: 34px; }
+/* Same on every page, whatever the page's own stylesheet sets for body text. */
+.top { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+.brand span { line-height: 1.6; font-weight: 400; }
+.brand small { display: block; font: 600 10px/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--gold); }
+.nav { margin-left: auto; display: flex; gap: 4px; flex-wrap: wrap; }
+.nav a { color: var(--ink); text-decoration: none; font: 600 12px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; padding: 10px 12px; border-radius: 8px; }
+.nav a:hover { background: var(--panel); color: var(--gold-hi); }
+.nav a[aria-current="page"] { color: var(--gold-hi); box-shadow: inset 0 -2px 0 var(--crimson-hi); border-radius: 0; }
+.menu { display: none; margin-left: auto; background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 8px; padding: 6px 10px; font: inherit; }
+@media (max-width: 760px) {
+  .menu { display: block; }
+  .nav { display: none; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; background: var(--bg2); border-bottom: 1px solid var(--line); padding: 8px 16px; }
+  .nav.open { display: flex; }
+}
+
+
+/* The hussar lance runs along the bottom of the header: gold shaft, steel point and a red-and-white pennant,
+   its point lined up with the right edge of the page content. */
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; box-sizing: border-box; }
+.top { --lance-off: max(14px, calc((100vw - 1120px) / 2 + 6px)); }
+.top::after { content: ""; position: absolute; left: 0; right: 0; bottom: -25px; height: 50px; pointer-events: none;
+  background:
+    url("../img/lance-tip.svg") right var(--lance-off) center / 300px 50px no-repeat,
+    linear-gradient(90deg, transparent, #c9a24a 12%, #c9a24a) left center / calc(100% - var(--lance-off) - 75px) 3px no-repeat; }
+.top { border-bottom-color: transparent; }
+/* Current page: a small pennant hangs under the link instead of an underline. */
+.nav a[aria-current="page"] { position: relative; box-shadow: none; }
+.nav a[aria-current="page"]::after { content: ""; position: absolute; left: 50%; bottom: -6px; width: 30px; height: 11px; transform: translateX(-50%);
+  background: url("../img/pennant.svg") center / contain no-repeat; }
+@media (max-width: 760px) { .top::after { background-size: 160px 27px, calc(100% - var(--lance-off) - 40px) 2px; height: 27px; bottom: -13px; } }
+
+/* Hussar touches (motion only for people who haven't asked for less) */
+@media (prefers-reduced-motion: no-preference) {
+  /* the lance charges in from the left on page load */
+  .top::after { animation: lance-charge .9s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes lance-charge { from { transform: translateX(-60px); opacity: 0; } to { transform: none; opacity: 1; } }
+  /* the current-page pennant flutters, and a pennant is raised under any link you point at */
+  .nav a[aria-current="page"]::after { animation: pennant 2.6s ease-in-out infinite; transform-origin: left center; }
+  @keyframes pennant { 0%, 100% { transform: translateX(-50%) skewY(0); } 50% { transform: translateX(-50%) skewY(-6deg) scaleX(.94); } }
+}
+.nav a:not([aria-current="page"]) { position: relative; }
+.nav a:not([aria-current="page"])::after { content: ""; position: absolute; left: 50%; bottom: -6px; width: 30px; height: 11px; transform: translateX(-50%) scaleX(0); transform-origin: left center;
+  background: url("../img/pennant.svg") center / contain no-repeat; transition: transform .25s ease; }
+.nav a:not([aria-current="page"]):hover::after { transform: translateX(-50%) scaleX(1); }
+@media (max-width: 760px) { .nav a::after { display: none; } }
+
+/* footer: a thin gold rule */
+.foot { margin-top: 64px; line-height: 0; background: #0c0c0e; box-shadow: inset 0 3px 0 var(--gold); padding-top: 3px; }
+
+/* The charging hussars (img/charge.svg, tools/make-charge.py) as the header banner. */
+.top { position: relative; background: #0c0c0e url("../img/charge.svg") center bottom / cover no-repeat; backdrop-filter: none; }
+.top::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(12,12,14,.8), rgba(12,12,14,.25) 45%, transparent 70%); }
+.top .wrap { position: relative; height: clamp(124px, 12vw, 176px); align-items: flex-start; padding-top: 14px; }
+.brand, .nav a, .menu { color: #f1ebe0; }
+.brand small, .nav a[aria-current="page"], .nav a:hover { color: #e3c271; }
+.nav a:hover { background: rgba(12,12,14,.45); }
+.menu { border-color: rgba(241,235,224,.35); }
+@media (max-width: 760px) { .nav { top: 100%; } }
+/* the footer is just the gold rule */
+.foot { padding-top: 0; height: 3px; }

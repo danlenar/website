@@ -1,0 +1,4 @@
+# The family index, written here by the genealogy worker's publish job: your tree's data, not committed
+genealogy/
+__pycache__/
+.DS_Store

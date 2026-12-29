@@ -1,0 +1,86 @@
+/* Lenar genealogy — winged hussar theme: crimson, gold and ivory on dark steel; parchment in light mode. */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: var(--gold-hi); text-underline-offset: 3px; }
+a:hover { color: var(--crimson-hi); }
+img { max-width: 100%; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.15; letter-spacing: .01em; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+/* hero */
+.hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line);
+  background: radial-gradient(1200px 500px at 85% 10%, color-mix(in srgb, var(--crimson) 35%, transparent), transparent 60%),
+    linear-gradient(transparent 70%, var(--bg)), url("../img/scales.svg") 0 0 / 24px 16px, var(--bg); }
+.hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--bg) 35%, transparent 75%); pointer-events: none; }
+.hero .wrap { position: relative; }
+.hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 24px; min-height: 520px; padding-top: 40px; padding-bottom: 40px; }
+.eyebrow { font: 700 12px/1 var(--sans); letter-spacing: .28em; text-transform: uppercase; color: var(--gold); }
+.hero h1 { font-size: clamp(42px, 6vw, 76px); margin: 14px 0 12px; }
+.hero h1 em { font-style: normal; color: var(--crimson-hi); }
+.hero p.lead { font-size: 19px; color: var(--muted); max-width: 34em; }
+.hero .wing { width: 100%; max-width: 460px; justify-self: end; filter: drop-shadow(0 18px 40px rgba(0,0,0,.35)); transform: rotate(-8deg); }
+@media (max-width: 860px) { .hero .wrap { grid-template-columns: 1fr; min-height: 0; } .hero .wing { max-width: 280px; justify-self: center; order: -1; } }
+.btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 10px; font: 600 15px/1 var(--sans); text-decoration: none; border: 1px solid var(--line); color: var(--ink); background: var(--panel); }
+.btn:hover { border-color: var(--gold); color: var(--gold-hi); }
+.btn.primary { background: var(--crimson); border-color: var(--crimson); color: #fff; }
+.btn.primary:hover { background: var(--crimson-hi); color: #fff; }
+
+/* feather divider */
+.rule { display: flex; align-items: center; gap: 14px; color: var(--gold); margin: 56px 0 26px; }
+.rule::before, .rule::after { content: ""; height: 1px; flex: 1; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+.rule span { font: 700 12px/1 var(--sans); letter-spacing: .28em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 12px; }
+/* a hussar wing feather either side of each section title */
+.rule span::before, .rule span::after { content: ""; width: 56px; height: 12px; background: url("../img/feather.svg") center / contain no-repeat; }
+.rule span::before { transform: scaleX(-1); }
+
+/* cards */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
+.card { position: relative; display: block; padding: 22px 22px 20px; border: 1px solid var(--line); border-radius: var(--r); background: var(--panel); color: var(--ink); text-decoration: none; overflow: hidden; transition: transform .15s, border-color .15s; }
+.card::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: linear-gradient(var(--crimson-hi), var(--gold)); }
+.card:hover { transform: translateY(-2px); border-color: var(--gold); color: var(--ink); }
+.card h3 { margin: 0 0 6px; font-size: 22px; }
+.card p { margin: 0; color: var(--muted); font-size: 15px; }
+.card .go { display: inline-block; margin-top: 14px; font: 700 12px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--gold-hi); }
+
+/* page head */
+.pagehead { border-bottom: 1px solid var(--line); background: linear-gradient(180deg, color-mix(in srgb, var(--crimson) 22%, var(--bg)), var(--bg)); }
+.pagehead .wrap { padding-top: 48px; padding-bottom: 32px; }
+.pagehead h1 { font-size: clamp(36px, 5vw, 56px); margin: 10px 0 8px; }
+.pagehead p { color: var(--muted); max-width: 44em; margin: 0; }
+main { padding-bottom: 64px; }
+.prose { max-width: 720px; }
+.prose h2 { font-size: 28px; margin-top: 40px; }
+.todo { border: 1px dashed var(--gold); border-radius: 10px; padding: 10px 14px; color: var(--muted); background: color-mix(in srgb, var(--gold) 8%, transparent); font-size: 15px; }
+
+/* timeline (home) */
+.timeline { list-style: none; padding: 0; margin: 0; border-left: 3px solid var(--gold); }
+.timeline li { position: relative; padding: 0 0 22px 30px; }
+.timeline li::before { content: ""; position: absolute; left: -2px; top: 7px; width: 22px; height: 9px; background: url("../img/pennant.svg") left center / contain no-repeat; }
+.timeline b { font-family: var(--serif); font-size: 20px; color: var(--gold-hi); margin-right: 8px; }
+
+/* soldiers */
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 24px 0 18px; }
+.toolbar input, .toolbar select { font: inherit; font-size: 15px; padding: 8px 12px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); }
+.toolbar input { min-width: 220px; flex: 1; max-width: 360px; }
+.toolbar .count { margin-left: auto; color: var(--muted); font-size: 14px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
+.fig { border: 1px solid var(--line); border-radius: var(--r); background: var(--panel); overflow: hidden; display: flex; flex-direction: column; }
+.fig .ph { aspect-ratio: 4 / 3; background: var(--bg2); display: grid; place-items: center; cursor: zoom-in; border: 0; padding: 0; width: 100%; }
+.fig .ph img { width: 100%; height: 100%; object-fit: cover; }
+.fig .ph .none { width: 42%; opacity: .5; }
+.fig .body { padding: 14px 16px 16px; }
+.fig h3 { margin: 0 0 4px; font-size: 19px; }
+.fig .meta { color: var(--muted); font-size: 14px; }
+.fig .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.tag { font: 600 11px/1 var(--sans); letter-spacing: .06em; padding: 5px 8px; border-radius: 20px; border: 1px solid var(--line); color: var(--muted); }
+.tag.era { border-color: color-mix(in srgb, var(--crimson-hi) 60%, var(--line)); color: var(--ink); }
+.fig.example { outline: 1px dashed var(--gold); outline-offset: -1px; }
+.empty { padding: 40px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: var(--r); }
+dialog.lb { border: 0; padding: 0; background: transparent; max-width: 92vw; max-height: 92vh; }
+dialog.lb::backdrop { background: rgba(0,0,0,.8); }
+dialog.lb img { max-width: 92vw; max-height: 82vh; border-radius: 10px; display: block; }
+dialog.lb p { color: #f1ebe0; text-align: center; margin: 10px 0 0; }
+
+
